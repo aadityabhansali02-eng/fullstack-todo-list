@@ -27,7 +27,7 @@ function App() {
 
     const response = await axios.post(API_URL + "/insert", { values: value })
     const received = response.data
-    setvaluearr([...valuearr, received])
+    setvaluearr(prev => [...prev, received])
   }
   async function deletes(index) {
     const response = await axios.delete(API_URL + "/delete" + "/" + index)
